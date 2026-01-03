@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workout Tracker</title>
+<style>
+body { font-family: -apple-system, sans-serif; background:#f2f2f7; margin:0; padding:20px; }
+h1 { text-align:center; }
+input, button { width:100%; padding:12px; margin:6px 0; font-size:16px; }
+button { background:#007aff; color:white; border:none; border-radius:8px; }
+.card { background:white; padding:12px; border-radius:10px; margin-top:10px; }
+.small { color:gray; font-size:14px; }
+</style>
+</head>
+<body>
+
+<h1>Workout Tracker</h1>
+
+<input id="exercise" placeholder="Exercise (e.g. Bench Press)">
+<input id="sets" placeholder="Sets">
+<input id="reps" placeholder="Reps">
+<input id="weight" placeholder="Weight">
+<button onclick="saveWorkout()">Save Workout</button>
+
+<div id="log"></div>
+
+<script>
+let workouts = JSON.parse(localStorage.getItem("workouts")) || [];
+
+function saveWorkout() {
+  const workout = {
+    date: new Date().toLocaleDateString(),
+    exercise: exercise.value,
+    sets: sets.value,
+    reps: reps.value,
+    weight: weight.value
+  };
+  workouts.unshift(workout);
+  localStorage.setItem("workouts", JSON.stringify(workouts));
+  exercise.value = sets.value = reps.value = weight.value = "";
+  display();
+}
+
+function display() {
+  log.innerHTML = "";
+  workouts.forEach(w => {
+    log.innerHTML += `
+      <div class="card">
+        <strong>${w.exercise}</strong>
+        <div class="small">${w.date}</div>
+        <div>${w.sets} sets Ã ${w.reps} reps @ ${w.weight}</div>
+      </div>`;
+  });
+}
+
+display();
+</script>
+
+</body>
+</html>
